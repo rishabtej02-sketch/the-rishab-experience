@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
+import { experienceArtwork } from "../src/data/context-art.ts";
 import {
   person,
   projects,
@@ -52,5 +53,13 @@ test("three actual public PDFs exist, with no supplied original CV files", () =>
     const file = readFileSync("public/cv/" + name);
     assert.equal(file.subarray(0, 5).toString(), "%PDF-");
     assert.ok(file.length > 2000);
+  }
+});
+
+test("every recruiter entry maps to an existing generated illustration", () => {
+  const keys = [...experience.map(entry => experienceArtwork[entry.company]), ...projects.map(project => project.theme)];
+  for (const key of keys) {
+    assert.ok(key, "Missing identity-to-art mapping");
+    assert.equal(readFileSync(`public/art/context/${key}.webp`, "ascii").slice(8,12), "WEBP");
   }
 });

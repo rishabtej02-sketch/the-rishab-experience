@@ -9,12 +9,14 @@ type CardProject = Pick<
 export function ProjectCard({
   project,
   index,
+  stacked = false,
 }: {
   project: CardProject;
   index: number;
+  stacked?: boolean;
 }) {
   return (
-    <article className={`project-card project-card-${index}`} data-reveal>
+    <article className={`project-card project-card-${index}`} data-reveal={stacked ? undefined : true}>
       <Link
         href={`/work/${project.slug}`}
         className="project-link"

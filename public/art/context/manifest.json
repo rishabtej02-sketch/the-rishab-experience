@@ -1,0 +1,39 @@
+{
+  "generatedWith": "Built-in image generation",
+  "purpose": "Illustrative context only; not evidence or official branding",
+  "commonDirection": "Landscape 3:2 conceptual editorial illustration; restrained tactile paper and matte sculptural forms, generous negative space, centered arrangement, soft studio shadows. No text, letters, numbers, logos, official branding, screenshots, invented metrics, or photographic workplace evidence.",
+  "assets": [
+    {
+      "file": "narrativex.webp",
+      "concept": "An editorial composition of interlocking workflow modules connected by fine lines, a central coral hub, and a small abstract publishing sheet. Agency operations and automation. Coral, ink and warm paper."
+    },
+    {
+      "file": "rockwell.webp",
+      "concept": "A sculptural abstract exhibition pavilion with a cool blue refrigeration-inspired rectangular form and branching routes to small distant blocks. B2B market expansion. Deep blue, ice blue, warm paper."
+    },
+    {
+      "file": "metalabs.webp",
+      "concept": "Four neatly arranged research cards with abstract cutout shapes and a magnifying lens linking them. SaaS research, prompt engineering, storytelling and outreach. Lavender, violet, ink, warm paper."
+    },
+    {
+      "file": "pickleball.webp",
+      "concept": "A minimal overhead pickleball court with two sculptural paddles, one perforated ball and abstract rounded community shapes. Moss green, lime, warm paper."
+    },
+    {
+      "file": "scoring.webp",
+      "concept": "A layered abstract visual frame passing through three translucent lenses into one clear focal point. Creative analysis from visual, text and metadata signals. Lime, charcoal, warm paper. No scores or charts."
+    },
+    {
+      "file": "nextstep.webp",
+      "concept": "Folded editorial paper ribbons flowing from a small stack of research sheets into a clear single publication sheet. Research-to-content workflows. Orange, coral, warm paper."
+    },
+    {
+      "file": "austridge.webp",
+      "concept": "Connected architectural arches and small rounded abstract forms bridging several platforms. Recruitment coordination and digital communication. Terracotta, sand, ink."
+    },
+    {
+      "file": "actualize.webp",
+      "concept": "A small set of sculptural envelopes arranged around a translucent analytical lens, with fine lines connecting two abstract store shapes. Market research and personalized outreach. Teal, soft blue, warm paper."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Connection } from "@/components/Connection";
 import { MotionShell } from "@/components/MotionShell";
-import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectStack } from "@/components/ProjectStack";
 import { ProcessExplorer } from "@/components/ProcessExplorer";
 import { Footer } from "@/components/Footer";
 import { disciplines, projects } from "@/data/portfolio";
@@ -122,15 +122,7 @@ export default function Home() {
               Different contexts. The same instinct to build.
             </p>
           </div>
-          <div className="project-grid">
-            {projects.map(({ slug, theme, category, name, summary }, i) => (
-              <ProjectCard
-                key={slug}
-                project={{ slug, theme, category, name, summary }}
-                index={i}
-              />
-            ))}
-          </div>
+          <ProjectStack projects={projects} />
           <div className="more-work">
             <span className="eyebrow">ALSO IN THE MIX</span>
             <p>

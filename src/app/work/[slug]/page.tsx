@@ -6,6 +6,7 @@ import { ProjectArt } from "@/components/ProjectArt";
 import { Footer } from "@/components/Footer";
 import { MotionShell } from "@/components/MotionShell";
 import { CaseExplorer } from "@/components/CaseExplorer";
+import { SectionNav } from "@/components/SectionNav";
 import { ProjectEvidence } from "@/components/ProjectEvidence";
 
 const contextLabels = {
@@ -41,10 +42,20 @@ export default async function CaseStudy({
   const p = projects[index];
   if (!p) notFound();
   const next = projects[(index + 1) % projects.length];
+  const sections = [
+    { id: "overview", label: "Overview" },
+    { id: "challenge", label: "Challenge" },
+    { id: "approach", label: "Approach" },
+    ...(p.roleScope ? [{ id: "role-scope", label: "Coordinator remit" }] : []),
+    ...(["narrativex", "creative-scoring"].includes(p.slug) ? [{ id: "system", label: "Explore the system" }] : []),
+    { id: "outcomes", label: p.status === "brief" ? "Contributions" : "Outcomes & scope" },
+    ...(p.evidence ? [{ id: "case-evidence", label: "Evidence" }] : []),
+    { id: "takeaway", label: "Takeaway" },
+  ];
   return (
     <MotionShell>
       <main id="main" className="case-page">
-        <section className="case-hero section-pad">
+        <section id="overview" tabIndex={-1} className="case-hero section-pad">
           <Link href="/#work" className="back-link">
             ← All work
           </Link>
@@ -84,6 +95,8 @@ export default async function CaseStudy({
             </div>
           </div>
         </section>
+        <div className="case-body">
+        <SectionNav sections={sections} />
         <div className="case-art section-pad">
           <ProjectArt theme={p.theme} />
           <p className="visual-caption">
@@ -91,7 +104,7 @@ export default async function CaseStudy({
             screenshot.
           </p>
         </div>
-        <section className="case-section section-pad">
+        <section id="challenge" tabIndex={-1} className="case-section section-pad">
           <span className="eyebrow">THE CHALLENGE</span>
           <div>
             <h2>
@@ -102,8 +115,8 @@ export default async function CaseStudy({
             <p className="large-body">{p.problem}</p>
           </div>
         </section>
-        <section className="case-section section-pad approach-section">
-          <span className="eyebrow">THE APPROACH</span>
+        <section id="approach" tabIndex={-1} className="case-section section-pad approach-section">
+          <h2 className="eyebrow section-label">THE APPROACH</h2>
           <div>
             {p.approach.map((step, i) => (
               <article className="approach-step" key={step.title} data-reveal>
@@ -129,6 +142,7 @@ export default async function CaseStudy({
         {p.roleScope && (
           <section
             className="case-section section-pad approach-section"
+            id="role-scope" tabIndex={-1}
             aria-labelledby="role-scope-title"
           >
             <h2 id="role-scope-title">Project Coordinator remit</h2>
@@ -145,7 +159,7 @@ export default async function CaseStudy({
         {(p.slug === "narrativex" || p.slug === "creative-scoring") && (
           <CaseExplorer slug={p.slug} />
         )}
-        <section className="outcome-section section-pad">
+        <section id="outcomes" tabIndex={-1} className="outcome-section section-pad">
           <div className="section-kicker">
             <span>
               {p.status === "brief"
@@ -165,10 +179,11 @@ export default async function CaseStudy({
           <p className="source-note">{p.source}</p>
         </section>
         {p.evidence && <ProjectEvidence {...p.evidence} />}
-        <section className="takeaway section-pad">
+        <section id="takeaway" tabIndex={-1} className="takeaway section-pad">
           <span className="eyebrow">THE TAKEAWAY</span>
           <h2>{p.takeaway}</h2>
         </section>
+        </div>
         <Link href={`/work/${next.slug}`} className="next-project section-pad">
           <span className="eyebrow">KEEP EXPLORING</span>
           <strong>{next.name}</strong>
