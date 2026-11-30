@@ -54,6 +54,7 @@ export function CaseExplorer({ slug }: { slug: keyof typeof systems }) {
     item = steps[selected];
   return (
     <section
+      id="system" tabIndex={-1}
       className="case-explorer section-pad"
       aria-label="Explore the system"
     >

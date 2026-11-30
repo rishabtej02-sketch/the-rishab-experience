@@ -1,0 +1,89 @@
+/* Interaction additions deliberately reuse the portfolio's existing tokens. */
+.project-stack { position: relative; }
+.project-stack .stack-card { background: var(--paper); }
+.project-stack .project-art { height: clamp(240px, 46svh, 500px); transform: none; }
+.project-stack .project-card { padding: 0 1px 16px; }
+.project-stack .project-link > p { max-width: 860px; }
+.project-stack .stack-card + .stack-card { margin-top: 48px; }
+.project-stack.is-enhanced { height: calc(var(--stage-height) + var(--stack-travel) + 56px); }
+.is-enhanced .stack-sticky { position: sticky; top: var(--stack-top); }
+.is-enhanced .stack-stage { position: relative; height: var(--stage-height); overflow: clip; isolation: isolate; }
+.is-enhanced .stack-card { position: absolute; inset: 0; margin: 0 !important; will-change: transform; }
+.stack-controls, .carousel-controls { display: flex; align-items: center; justify-content: flex-end; gap: 20px; height: 56px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.stack-controls button, .carousel-controls button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); font-size: 23px; line-height: 1; }
+.stack-controls button:hover, .carousel-controls button:hover { background: var(--lime); }
+.stack-controls button:disabled { opacity: .35; }
+.contextual-section { align-items: start; }
+.context-rail { position: sticky; top: var(--context-top, 100px); }
+.context-rail h2 { font-size: 28px; margin-bottom: 28px; }
+.context-art { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #e8e5dc; }
+.context-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 240ms ease; }
+.context-art img.is-active { opacity: 1; }
+.context-entries { min-width: 0; }
+.context-entries [data-context] { scroll-margin-top: 120px; }
+.section-nav { display: flex; position: sticky; top: 88px; z-index: 35; background: var(--paper); border-block: 1px solid var(--line); gap: 8px; padding: 5px 5%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; white-space: nowrap; }
+.section-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; font-size: 14px; border-bottom: 2px solid transparent; }
+.section-nav a[aria-current] { border-color: var(--ink); background: var(--lime); }
+.case-body { position: relative; }
+.case-body > .case-art { padding-top: 28px; }
+.case-page [id] { scroll-margin-top: var(--case-offset, 165px); }
+html:has(.case-page) { scroll-padding-top: 0; }
+.case-page .section-label { font-size: 12px; letter-spacing: .07em; line-height: 1.6; }
+.evidence-carousel { width: 100%; min-width: 0; display: flex; flex-direction: column; }
+.carousel-controls { order: -1; margin-bottom: 16px; }
+.carousel-window { overflow: hidden; touch-action: pan-y pinch-zoom; padding: 7px; margin: -7px; }
+.is-looping .carousel-track { width: 92%; }
+.carousel-track { display: flex; align-items: stretch; }
+.carousel-track.is-moving { transition: transform 320ms cubic-bezier(.22,.68,.25,1); }
+.carousel-slide { flex: 0 0 100%; min-width: 0; padding-right: 24px; }
+.is-single .carousel-slide { padding-right: 0; }
+.carousel-slide[aria-hidden] { pointer-events: none; }
+.carousel-slide[aria-hidden] figcaption { visibility: hidden; }
+.carousel-figure { margin: 0; height: 100%; }
+.carousel-media { width: 100%; height: clamp(230px, 42svh, 440px); background: #e5e8dd; display: grid; place-items: center; overflow: hidden; }
+.carousel-media video, .carousel-media img { width: 100%; height: 100%; object-fit: contain; max-height: 100%; }
+.carousel-media video { background: #171b1b; }
+.image-enlarge { position: relative; display: block; height: 100%; width: 100%; padding: 0; cursor: zoom-in; touch-action: pan-y pinch-zoom; }
+.enlarge-label { position: absolute; bottom: 12px; right: 12px; background: var(--paper); color: var(--ink); padding: 7px 12px; font-size: 13px; border: 1px solid var(--line); }
+.carousel-figure figcaption { padding: 22px 0 12px; }
+.carousel-figure h3 { font-size: 27px; line-height: 1.2; margin-bottom: 10px; }
+.carousel-figure p { max-width: 850px; font-size: 16px; line-height: 1.65; }
+.media-original { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.media-error { padding: 24px; text-align: center; }
+.media-error a { text-decoration: underline; }
+.evidence-lightbox { border: 0; padding: 0; width: min(1400px, 94vw); max-width: 94vw; max-height: 92dvh; background: var(--paper); color: var(--ink); margin: auto; overscroll-behavior: contain; }
+.evidence-lightbox::backdrop { background: rgb(17 19 24 / .86); }
+.lightbox-content { padding: 20px; }
+.lightbox-content > img { width: 100%; height: auto; object-fit: contain; }
+.lightbox-content h3 { font-size: 25px; margin: 20px 0 12px; }
+.lightbox-content > a { display: inline-block; padding: 12px 0; text-decoration: underline; }
+.lightbox-close { position: sticky; top: 0; z-index: 1; display: block; margin-left: auto; background: var(--ink); color: var(--paper); min-height: 44px; padding: 8px 20px; }
+@media (max-width: 700px) {
+  .project-stack .project-art { height: clamp(220px, 32svh, 280px); padding: 20px; }
+  .project-stack .project-meta { margin-top: 16px; gap: 12px; }
+  .project-stack .project-card h3 { font-size: 29px; margin-top: 14px; }
+  .project-stack .project-link > p { font-size: 15px; line-height: 1.5; }
+  .profile-section.contextual-section { display: block; }
+  .context-rail { display: flex; justify-content: space-between; align-items: center; gap: 20px; background: var(--paper); padding-block: 10px; margin-bottom: 20px; z-index: 20; border-bottom: 1px solid var(--line); }
+  .context-rail h2 { margin: 0; font-size: 24px; }
+  .context-art { flex: 0 0 44%; max-width: min(180px, 25svh); aspect-ratio: 3 / 2; }
+  .context-entries [data-context] { scroll-margin-top: 230px; }
+  .section-nav { gap: 2px; padding-inline: 4%; }
+  .section-nav a { padding: 8px 12px; }
+  .is-looping .carousel-track { width: 96%; }
+  .carousel-slide { padding-right: 14px; }
+  .carousel-media { height: clamp(210px, 64vw, 390px); }
+  .carousel-figure h3 { font-size: 24px; }
+  .carousel-figure p { font-size: 15px; }
+  .enlarge-label { font-size: 12px; bottom: 7px; right: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .context-art img, .carousel-track.is-moving { transition: none; }
+}
+@media print {
+  .project-stack.is-enhanced { height: auto; }
+  .is-enhanced .stack-sticky, .context-rail, .section-nav { position: static; }
+  .is-enhanced .stack-stage { height: auto; overflow: visible; }
+  .is-enhanced .stack-card { position: relative; transform: none !important; }
+  .stack-controls, .section-nav, .carousel-controls { display: none; }
+}

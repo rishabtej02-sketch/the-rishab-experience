@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { experience, person, projects, volunteering } from "@/data/portfolio";
+import { ContextualSection } from "@/components/ContextualSection";
+import { experienceArtwork } from "@/data/context-art";
 import { Footer } from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Professional summary & CVs",
@@ -42,11 +44,9 @@ export default function Profile() {
           <a href={`mailto:${person.email}`} className="text-button">Email</a>
           <a href={`tel:${person.phone}`} className="text-button">Call</a>
         </div>
-        <section className="profile-section">
-          <h2>Experience</h2>
-          <div>
+        <ContextualSection title="Experience" artwork={experience.map(e => experienceArtwork[e.company])}>
             {experience.map((e) => (
-              <article className="experience-row" key={e.company}>
+              <article className="experience-row" key={e.company} data-context>
                 <span className="eyebrow">{e.date}</span>
                 <h3>
                   {e.slug ? (
@@ -61,15 +61,13 @@ export default function Profile() {
                 <p>{e.text}</p>
               </article>
             ))}
-          </div>
-        </section>
-        <section className="profile-section">
-          <h2>Selected projects</h2>
-          <div>
+        </ContextualSection>
+        <ContextualSection title="Selected projects" artwork={projects.map(p => p.theme)}>
             {projects.map((p) => (
               <Link
                 href={`/work/${p.slug}`}
                 className="profile-project"
+                data-context
                 key={p.slug}
               >
                 <span>
@@ -79,8 +77,7 @@ export default function Profile() {
                 <span aria-hidden="true">↗</span>
               </Link>
             ))}
-          </div>
-        </section>
+        </ContextualSection>
         <section className="profile-section">
           <h2>Education</h2>
           <div>

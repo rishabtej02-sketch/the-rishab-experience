@@ -61,8 +61,8 @@ test("homepage, process, case studies, and CV downloads work", async ({
       );
       const evidence = page.getByRole("region", { name: "Work samples & evidence" });
       await evidence.scrollIntoViewIfNeeded();
-      await expect(evidence.locator("img")).toHaveCount(5);
-      await expect(evidence.getByRole("link", { name: /Open Meta Publisher image/ })).toHaveAttribute(
+      await expect(evidence.locator(".carousel-controls")).toContainText("01 / 05");
+      await expect(evidence.getByRole("link", { name: "Open original image" })).toHaveAttribute(
         "href",
         "/evidence/narrativex/meta-publisher.webp",
       );
@@ -83,7 +83,7 @@ test("homepage, process, case studies, and CV downloads work", async ({
       await page.getByRole("link", { name: /Watch the demo/ }).click();
       await expect(page).toHaveURL(/#case-demo$/);
       const evidence = page.getByRole("region", { name: "Work samples & evidence" });
-      await expect(evidence.locator("img")).toHaveCount(4);
+      await expect(evidence.locator(".carousel-controls")).toContainText("01 / 05");
       const video = evidence.locator("video");
       await expect(video).toBeVisible();
       const duration = await video.evaluate(async (player) => {

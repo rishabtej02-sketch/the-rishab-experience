@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@fontsource-variable/space-grotesk";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+import "./features.css";
 import { Navigation } from "@/components/Navigation";
 import { allowIndexing, portfolioOrigin } from "@/data/site";
 

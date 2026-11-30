@@ -76,6 +76,9 @@ export default function DesktopMotion({
       mm.add(
         "(min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
         () => {
+          // Native section jumps and history restoration own scrolling in case studies.
+          // A second scroll interpolator can otherwise pull a restored anchor away.
+          if (path.startsWith("/work/")) return;
           const lenis = new Lenis({
             anchors: true,
             autoRaf: false,
